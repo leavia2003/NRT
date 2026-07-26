@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which NRT is right for you? — Digital Quit Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --page-bg:#E4E9F5;
+    --navy:#0F2C55;
+    --navy-deep:#0B2440;
+    --blue:#2456C4;
+    --blue-mid:#5C82D6;
+    --amber:#C77A1E;
+    --amber-bg:#FDF6EC;
+    --gold:#F2B705;
+    --ink:#1B2430;
+    --muted:#5B6472;
+    --line:#DCE1EC;
+    --pink-bg:#FBEAEA;
+    --pink-line:#F0C9C9;
+    --pink-text:#8C2F2F;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--page-bg);
+    font-family:'Source Sans 3',sans-serif;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:520px;
+    margin:0 auto;
+    padding:20px 16px 40px;
+  }
+
+  /* header */
+  .eyebrow{
+    font-weight:800;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--amber);
+    margin:0 0 6px;
+    text-align:center;
+  }
+  h1{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:23px;
+    line-height:1.25;
+    color:var(--navy);
+    margin:0 0 10px;
+    text-align:center;
+  }
+  .ask-note{
+    font-size:12px;
+    color:var(--muted);
+    text-align:center;
+    line-height:1.5;
+    margin:0 0 22px;
+  }
+  .ask-note b{ color:var(--navy); }
+
+  .divider{
+    height:3px;
+    background:var(--navy);
+    border-radius:2px;
+    margin-bottom:22px;
+  }
+
+  .sec-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 14px;
+  }
+  .sec-num{
+    width:24px;height:24px;
+    border-radius:50%;
+    background:var(--navy);
+    color:#fff;
+    font-weight:800;
+    font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .sec-title{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:17px;
+    color:var(--navy);
+  }
+
+  /* cigarette count cards */
+  .levels{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:28px;
+  }
+  .level-card{
+    background:#fff;
+    border-radius:10px;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .level-num{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:18px;
+    color:var(--blue);
+    flex-shrink:0;
+    min-width:78px;
+  }
+  .level-desc{
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+  .level-desc b{ color:var(--ink); }
+
+  .wake-group{
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:14px;
+    background:#fff;
+  }
+  .wake-group-head{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:13.5px;
+    color:#fff;
+    background:var(--navy);
+    padding:10px 16px;
+  }
+  .wake-group-head.light{
+    background:var(--blue-mid);
+  }
+  .wake-item{
+    padding:12px 16px;
+    font-size:12.5px;
+    color:var(--ink);
+    line-height:1.5;
+    border-top:1px solid var(--line);
+  }
+  .wake-item b{ color:var(--navy); }
+  .wake-item i{ color:var(--muted); font-style:italic; }
+
+  .avail-note{
+    font-size:12px;
+    color:var(--muted);
+    font-style:italic;
+    margin:-6px 0 14px;
+    line-height:1.5;
+  }
+  .avail-note b{ color:var(--navy); font-style:normal; }
+
+  /* product cards */
+  .products{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:8px;
+  }
+  .product-card{
+    background:#fff;
+    border-radius:10px;
+    padding:14px 16px 16px;
+    border:1px solid var(--line);
+  }
+  .p-top{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .p-icon{
+    width:32px;height:32px;
+    border-radius:8px;
+    background:var(--amber-bg);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .p-icon svg{ width:18px; height:18px; }
+  .p-name{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:15px;
+    color:var(--navy);
+  }
+  .p-tag{
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--amber);
+  }
+  .p-row{ display:flex; gap:8px; font-size:12px; line-height:1.5; margin-bottom:4px; }
+  .p-label{
+    font-size:9.5px;
+    font-weight:800;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:#8A93A3;
+    min-width:64px;
+    flex-shrink:0;
+    padding-top:1px;
+  }
+  .p-val{ color:var(--ink); }
+
+  /* combination banner */
+  .combo-banner{
+    background:var(--navy-deep);
+    border-radius:12px;
+    padding:20px 18px;
+    margin:24px 0;
+  }
+  .combo-banner h2{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:17px;
+    color:#fff;
+    margin:0 0 10px;
+    text-align:center;
+  }
+  .combo-banner p{
+    font-size:12.5px;
+    color:#C7D3E8;
+    line-height:1.6;
+    margin:0 0 14px;
+  }
+  .hl-patch{ color:var(--gold); font-weight:700; }
+  .rule-box{
+    background:rgba(255,255,255,0.08);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:11.5px;
+    color:#DCE5F3;
+    line-height:1.6;
+    margin-bottom:14px;
+  }
+  .rule-box b{ color:var(--gold); }
+  .stat-box{
+    background:var(--gold);
+    border-radius:10px;
+    padding:16px 16px 14px;
+  }
+  .stat-compare{
+    font-size:10.5px;
+    font-style:italic;
+    color:#5a4416;
+    line-height:1.4;
+    margin-bottom:12px;
+  }
+  .stat-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .stat-item{
+  }
+  .stat-item.stat-divide{
+    border-left:1px solid rgba(0,0,0,0.15);
+    padding-left:14px;
+  }
+  .stat-label{
+    font-size:11px;
+    font-weight:700;
+    color:var(--navy-deep);
+    margin-bottom:4px;
+  }
+  .stat-value{
+    font-family:'Source Serif 4',serif;
+    font-weight:800;
+    font-size:18px;
+    color:var(--navy-deep);
+    line-height:1.25;
+  }
+  .stat-value span{
+    display:block;
+    font-family:'Source Sans 3',sans-serif;
+    font-weight:600;
+    font-size:10px;
+    color:#5a4416;
+    margin-top:2px;
+  }
+
+  /* taper */
+  .taper-card{
+    background:#fff;
+    border-radius:10px;
+    border:1px solid var(--line);
+    padding:18px 16px 14px;
+    margin-bottom:24px;
+  }
+  .bars{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:4px;
+    align-items:end;
+    height:56px;
+    margin-bottom:6px;
+  }
+  .bar{ border-radius:3px 3px 0 0; width:100%; }
+  .bar.strong{ background:var(--navy); height:100%; }
+  .bar.mid{ background:var(--blue-mid); height:70%; }
+  .bar.low{ background:var(--gold); height:42%; }
+  .weeks{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:4px;
+    font-size:8.5px;
+    color:#9AA3B0;
+    text-align:center;
+    margin-bottom:12px;
+  }
+  .legend{
+    display:flex;
+    flex-direction:row;
+    flex-wrap:wrap;
+    gap:4px 14px;
+    font-size:10px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    padding-top:10px;
+    justify-content:center;
+  }
+  .legend .dot{
+    width:8px;height:8px;
+    border-radius:2px;
+    display:inline-block;
+    margin-right:6px;
+  }
+  .taper-note{
+    font-size:11px;
+    font-style:italic;
+    color:var(--muted);
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px solid var(--line);
+    line-height:1.5;
+  }
+  .taper-note b{ color:var(--navy); font-style:normal; }
+
+  /* bottom boxes */
+  .warn-box{
+    background:var(--pink-bg);
+    border:1px solid var(--pink-line);
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .warn-box h3{
+    font-family:'Source Serif 4',serif;
+    font-size:14px;
+    color:var(--pink-text);
+    margin:0 0 10px;
+  }
+  .warn-box h3.sub-head{ margin-top:12px; }
+  .warn-box ul{ margin:0; padding-left:16px; }
+  .warn-box li{ font-size:11.5px; color:#5a3a3a; line-height:1.6; margin-bottom:4px;}
+
+  .info-box{
+    background:var(--navy-deep);
+    border-radius:10px;
+    padding:16px 18px;
+    color:#fff;
+    margin-bottom:24px;
+  }
+  .info-box h3{
+    font-family:'Source Serif 4',serif;
+    font-size:14px;
+    margin:0 0 8px;
+  }
+  .info-box p{ font-size:11.5px; color:#C7D3E8; line-height:1.6; margin:0 0 10px; }
+  .info-box p b{ color:var(--gold); }
+  .info-box .fine{ font-size:10px; color:#8FA0BF; margin:0; }
+
+  .qr-section{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid rgba(255,255,255,0.18);
+  }
+  .qr-company{
+    font-family:'Source Serif 4',serif;
+    font-weight:700;
+    font-size:12.5px;
+    color:#fff;
+    margin-bottom:2px;
+    text-align:center;
+  }
+  .click-note{
+    font-size:10.5px;
+    font-weight:600;
+    color:var(--gold);
+    text-align:center;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+  }
+  .arrow-icon{ width:12px; height:12px; }
+  .qr-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+  }
+  .qr-item{
+    background:#fff;
+    border-radius:8px;
+    padding:12px 8px 10px;
+    text-align:center;
+  }
+  .qr-item a{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+  }
+  .org-badge{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:var(--amber-bg);
+    margin:0 auto 8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .org-badge svg{ width:22px; height:22px; }
+  .qr-item span{ display:block; margin-top:5px; font-size:9.5px; font-weight:700; color:var(--navy-deep); line-height:1.3; }
+  .qr-item small{ display:block; margin-top:2px; font-size:8px; font-weight:500; color:var(--muted); line-height:1.3; }
+
+  .footer-disclaimer{
+    margin-top:6px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:10.5px;
+    color:var(--muted);
+    line-height:1.6;
+    text-align:center;
+  }
+  .footer-disclaimer b{ color:var(--navy); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Quit Smoking Guide</p>
+  <h1>Which Nicotine Replacement Therapy (NRT) is right for you?</h1>
+  <p class="ask-note"><b>Ask your pharmacist</b> any time — this guide is a starting point, not a substitute for personalised&nbsp;advice.</p>
+  <div class="divider"></div>
+
+  <p class="avail-note">Most people who smoke regularly benefit from a nicotine patch. If you only smoke occasionally or in certain situations, a gum, lozenge, or mouth spray may be enough. Using a patch together with a fast-acting NRT product is often the most effective way to manage cravings and support quitting.</p>
+  <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">When do you smoke your first cigarette?</div></div>
+  <div class="wake-group">
+    <div class="wake-group-head">Within 30 minutes of waking</div>
+    <div class="wake-item">10 or fewer cigarettes/day: <b>21 mg patch + 2 mg gum/lozenge</b> <i>(or 1 mg spray)</i></div>
+    <div class="wake-item">More than 10 cigarettes/day: <b>21 mg patch + 4 mg gum/lozenge</b> <i>(or 1 mg spray)</i></div>
+  </div>
+  <div class="wake-group">
+    <div class="wake-group-head light">More than 30 minutes after waking</div>
+    <div class="wake-item">10 or fewer cigarettes/day: <b>2 mg gum/lozenge alone</b> <i>(or 1 mg spray)</i></div>
+    <div class="wake-item">More than 10 cigarettes/day: <b>21 mg patch + 2 mg gum/lozenge</b> <i>(or 1 mg spray)</i></div>
+  </div>
+
+  <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Pick your product (or combine two)</div></div>
+  <p class="avail-note">Products shown below are those stocked at Sydney Olympic Park Community Pharmacy. Ask our pharmacist if you'd like to discuss other options.</p>
+  <p class="avail-note"><b>Quick tip for oral NRT:</b> Avoid drinking coffee, juice, or soft drinks 15 minutes before or while using gum, lozenges, or spray, as acid reduces nicotine absorption.</p>
+
+  <div class="products">
+    <div class="product-card">
+      <div class="p-top">
+        <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0F2C55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><line x1="8" y1="9" x2="8" y2="9.01"/><line x1="12" y1="9" x2="12" y2="9.01"/><line x1="16" y1="9" x2="16" y2="9.01"/><line x1="8" y1="13" x2="8" y2="13.01"/><line x1="12" y1="13" x2="12" y2="13.01"/><line x1="16" y1="13" x2="16" y2="13.01"/></svg></div>
+        <div><div class="p-name">Patch</div><div class="p-tag">Steady, all-day dose</div></div>
+      </div>
+      <div class="p-row"><div class="p-label">Strengths</div><div class="p-val">21 mg, 14 mg, 7 mg</div></div>
+      <div class="p-row"><div class="p-label">How to use</div><div class="p-val">1 patch, worn 16 to 24 hrs, rotated to a new skin site daily</div></div>
+      <div class="p-row"><div class="p-label">Course</div><div class="p-val">Step down every 2 to 6 weeks over 8 to 12 weeks</div></div>
+    </div>
+
+    <div class="product-card">
+      <div class="p-top">
+        <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0F2C55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="7" height="9" rx="2"/><rect x="13" y="6" width="7" height="9" rx="2"/></svg></div>
+        <div><div class="p-name">Gum</div><div class="p-tag">Fast, for cravings</div></div>
+      </div>
+      <div class="p-row"><div class="p-label">Strengths</div><div class="p-val">2 mg, 4 mg</div></div>
+      <div class="p-row"><div class="p-label">How to use</div><div class="p-val">Chew, then "park" between cheek and gum; 1 piece per craving</div></div>
+
+    </div>
+
+    <div class="product-card">
+      <div class="p-top">
+        <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0F2C55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="5.5"/><line x1="7.5" y1="9.5" x2="16.5" y2="14.5"/></svg></div>
+        <div><div class="p-name">Lozenge</div><div class="p-tag">Fast, for cravings</div></div>
+      </div>
+      <div class="p-row"><div class="p-label">Strengths</div><div class="p-val">2 mg, 4 mg</div></div>
+      <div class="p-row"><div class="p-label">How to use</div><div class="p-val">Let dissolve slowly, 20 to 30 min; don't chew or swallow</div></div>
+
+    </div>
+
+    <div class="product-card">
+      <div class="p-top">
+        <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0F2C55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="8" height="10" rx="1.5"/><path d="M9 10V7a2 2 0 0 1 2-2h1"/><path d="M14 5.5l3-1.5"/><path d="M15.5 8l3.2-0.8"/><path d="M15.5 11.5l3.4 0.6"/></svg></div>
+        <div><div class="p-name">Mouth spray</div><div class="p-tag">Fastest relief</div></div>
+      </div>
+      <div class="p-row"><div class="p-label">Strength</div><div class="p-val">1 mg nicotine per spray</div></div>
+      <div class="p-row"><div class="p-label">How to use</div><div class="p-val">1 to 2 sprays when cravings occur. Do not inhale while spraying.</div></div>
+
+    </div>
+  </div>
+
+  <div class="combo-banner">
+    <h2>Combination NRT provides the best results</h2>
+    <p>Wear a nicotine <span class="hl-patch">patch</span> for steady nicotine replacement and add a fast-acting product (gum, lozenge or mouth spray) for breakthrough cravings.</p>
+    <div class="rule-box"><b>Rule of thumb</b> — one long-acting <span class="hl-patch">patch</span> + one fast-acting product used for cravings.<br><br>Speak to your pharmacist before combining multiple NRT products or using higher-dose regimens.</div>
+    <div class="stat-box">
+      <div class="stat-compare">Compared with trying to quit without medication (willpower alone):</div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-label">Any NRT product</div>
+          <div class="stat-value">↑ 60% <span>greater chance of quitting</span></div>
+        </div>
+        <div class="stat-item stat-divide">
+          <div class="stat-label">Patch + fast-acting NRT</div>
+          <div class="stat-value">↑ 28% <span>greater chance of quitting than one NRT product</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">How tapering typically works</div></div>
+  <div class="taper-card">
+    <div class="bars">
+      <div class="bar strong"></div><div class="bar strong"></div><div class="bar strong"></div><div class="bar strong"></div>
+      <div class="bar mid"></div><div class="bar mid"></div>
+      <div class="bar low"></div><div class="bar low"></div><div class="bar low"></div><div class="bar low"></div><div class="bar low"></div><div class="bar low"></div>
+    </div>
+    <div class="weeks">
+      <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--navy)"></span>21 mg patch — weeks 1 to 4</span>
+      <span><span class="dot" style="background:var(--blue-mid)"></span>14 mg patch — weeks 5 to 6</span>
+      <span><span class="dot" style="background:var(--gold)"></span>7 mg patch — weeks 7 to 12</span>
+    </div>
+    <div class="taper-note"><b>Example: 8 to 12 week journey (for &gt;10 cigarettes/day)</b><br>Your pharmacist will tailor a schedule to your smoking history and progress.</div>
+  </div>
+
+  <div class="warn-box">
+    <h3>Before You Start</h3>
+    <ul>
+      <li>Check with a pharmacist or doctor first if pregnant, breastfeeding, under 18, have recent heart attack/stroke, unstable heart conditions, adhesive allergy, or ulcers.</li>
+      <li>Speak to your doctor before combining NRT with prescription quit-smoking medications (e.g., varenicline or bupropion).</li>
+      <li>Using NRT while reducing or quitting smoking is safe. Speak to your pharmacist about flexible "cut down to quit" approaches.</li>
+    </ul>
+    <h3 class="sub-head">When Using NRT</h3>
+    <ul>
+      <li>Signs of too much nicotine: If you experience nausea, dizziness, rapid heartbeat, or cold sweats — remove patch or stop dosing immediately and seek advice.</li>
+    </ul>
+  </div>
+
+  <div class="info-box">
+    <h3>Not sure where to start?</h3>
+    <p>Bring your cigarette count to the counter — your pharmacist can match a product and dose to you in a quick and free consultation.</p>
+    <p>Combine NRT with free behavioural support: call Quitline on <b>13 78 48</b> for ongoing coaching and quit planning.</p>
+    <p class="fine">Doses shown are typical adult starting points and may be adjusted by your pharmacist or doctor.</p>
+
+    <div class="qr-section">
+      <div class="qr-company">More Ways We Can Help You Quit</div>
+      <div class="click-note">Click below
+        <svg class="arrow-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M12 4v13" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/>
+          <path d="M6.5 12.5L12 18l5.5-5.5" stroke="#F2B705" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="qr-grid">
+        <div class="qr-item">
+          <a href="https://www.cancercouncil.com.au/cancer-prevention/smoking/quitting-smoking/" target="_blank" rel="noopener">
+            <div class="org-badge">
+              <svg viewBox="0 0 48 48" fill="none">
+                <g transform="rotate(-10 24 24)">
+                  <path d="M18 26V13.5a2.5 2.5 0 0 1 5 0V22" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23 22v-4a2.3 2.3 0 0 1 4.6 0v4" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M27.6 22v-2.6a2.2 2.2 0 0 1 4.4 0V22" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M32 22.5a2 2 0 0 1 4 0v6c0 5-3.5 9-9 9h-2c-3.6 0-5.4-1.3-7.4-4l-3.6-5c-.8-1.1-.6-2.4.4-3.1 1-.7 2.3-.5 3.2.5l2.4 2.6" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <circle cx="33" cy="12" r="1.4" fill="#F2B705"/>
+                <circle cx="38" cy="16" r="1" fill="#F2B705"/>
+                <circle cx="36" cy="9" r="0.8" fill="#F2B705"/>
+              </svg>
+            </div>
+            <span>Cancer Council</span>
+            <small>Risks &amp; Facts</small>
+          </a>
+        </div>
+        <div class="qr-item">
+          <a href="https://www.health.nsw.gov.au/tobacco/Pages/services-to-help-you-quit.aspx" target="_blank" rel="noopener">
+            <div class="org-badge">
+              <svg viewBox="0 0 48 48" fill="none">
+                <g transform="rotate(-10 24 24)">
+                  <path d="M18 26V13.5a2.5 2.5 0 0 1 5 0V22" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23 22v-4a2.3 2.3 0 0 1 4.6 0v4" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M27.6 22v-2.6a2.2 2.2 0 0 1 4.4 0V22" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M32 22.5a2 2 0 0 1 4 0v6c0 5-3.5 9-9 9h-2c-3.6 0-5.4-1.3-7.4-4l-3.6-5c-.8-1.1-.6-2.4.4-3.1 1-.7 2.3-.5 3.2.5l2.4 2.6" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <circle cx="33" cy="12" r="1.4" fill="#F2B705"/>
+                <circle cx="38" cy="16" r="1" fill="#F2B705"/>
+                <circle cx="36" cy="9" r="0.8" fill="#F2B705"/>
+              </svg>
+            </div>
+            <span>NSW Health</span>
+            <small>iCanQuit Tools &amp; Multilingual Support</small>
+          </a>
+        </div>
+        <div class="qr-item">
+          <a href="https://www.quit.org.au/en" target="_blank" rel="noopener">
+            <div class="org-badge">
+              <svg viewBox="0 0 48 48" fill="none">
+                <g transform="rotate(-10 24 24)">
+                  <path d="M18 26V13.5a2.5 2.5 0 0 1 5 0V22" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M23 22v-4a2.3 2.3 0 0 1 4.6 0v4" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M27.6 22v-2.6a2.2 2.2 0 0 1 4.4 0V22" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M32 22.5a2 2 0 0 1 4 0v6c0 5-3.5 9-9 9h-2c-3.6 0-5.4-1.3-7.4-4l-3.6-5c-.8-1.1-.6-2.4.4-3.1 1-.7 2.3-.5 3.2.5l2.4 2.6" fill="#FBEAD2" stroke="#0F2C55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <circle cx="33" cy="12" r="1.4" fill="#F2B705"/>
+                <circle cx="38" cy="16" r="1" fill="#F2B705"/>
+                <circle cx="36" cy="9" r="0.8" fill="#F2B705"/>
+              </svg>
+            </div>
+            <span>Quit</span>
+            <small>13 78 48 Phone Coaching</small>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-disclaimer">
+    This guide is provided by <b>Sydney Olympic Park Community Pharmacy</b> for general education purposes only. It does not replace individual advice from a pharmacist or doctor. Always check with our pharmacist before starting, combining, or changing any nicotine replacement therapy.
+  </div>
+
+</div>
+</body>
+</html>
